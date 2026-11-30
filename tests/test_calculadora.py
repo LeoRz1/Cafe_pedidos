@@ -92,3 +92,34 @@ def test_sin_cupon_todo_funciona_como_antes():  # R5
 
     assert r.descuento == 0
     assert r.total == 9_500
+    # --- HU-R4: café de la casa a mitad de precio los martes ---
+MARTES = date(2026, 11, 3)
+calculadora_martes = CalculadoraPedido(hoy=lambda: MARTES)
+
+
+def test_el_martes_el_cafe_de_la_casa_cuesta_la_mitad():  # R4
+    r = calculadora_martes.calcular([Item("CAFE_CASA", 1)])
+
+    assert r.subtotal == 16_000
+
+
+def test_el_martes_los_demas_productos_no_cambian():  # R4
+    r = calculadora_martes.calcular([Item("TINTO", 2)])
+
+    assert r.subtotal == 6_000
+
+
+def test_el_lunes_el_cafe_de_la_casa_tiene_precio_normal():  # R4
+    r = calculadora.calcular([Item("CAFE_CASA", 1)])
+
+    assert r.subtotal == 32_000
+
+
+def test_el_descuento_r3_se_calcula_sobre_el_subtotal_rebajado():  # R3 + R4
+    # Lunes: 2 x 32.000 = 64.000 -> hay 10%. Martes: 2 x 16.000 = 32.000 -> no hay.
+    assert calculadora.calcular([Item("CAFE_CASA", 2)]).descuento == 6_400
+
+    r = calculadora_martes.calcular([Item("CAFE_CASA", 2)])
+
+    assert r.subtotal == 32_000
+    assert r.descuento == 0

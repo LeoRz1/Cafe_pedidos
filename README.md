@@ -18,6 +18,16 @@ Parte 5 de la clase (ver «Tu tarea» al final).
 | R3 | 10% de descuento desde $50.000 | $60.000 → $54.000 |
 | R4 | *Pendiente:* los martes, el café de la casa cuesta la mitad | $32.000 → $16.000 |
 
+## Roles del Negocio
+
+| Rol | Responsabilidades | Programa | Revisa el PR de | Nombre EStudiante |
+| --- | --- | --- |
+| Integrador (DevOps) | Crea el repositorio, invita al equipo, protege configura Render y los secretos, vigila el pipeline | HU-R6 | Desarrollador 1 | Leonardo Ruiz |
+| Desarrollador 1 | Implementa su historia con TDD y abre su PR | HU-R4 | Desarrollador 2 | Mateo Carrillo |
+| Desarrollador 2 | Implementa su historia con TDD y abre su PR | HU-R5 | Integrador | Jhostyn Contreras |
+| Calidad y producto (QA/PO) | *Crea los Issues, escribe las pruebas de integración de la API para las tres historias, prueba en producción y conduce la demo | Pruebas en tests/test_api.py | Pruebas unitarias de todos | Imer Gonzalez |
+
+
 ## Estructura
 
 ```text
