@@ -37,3 +37,10 @@ def health():
 def info():
     # Render define RENDER_GIT_COMMIT con el commit desplegado
     return {"commit": os.getenv("RENDER_GIT_COMMIT", "local")}
+
+@app.post("/api/pedidos/total")
+def calcular_total(items: list[ItemPedido], cupon: str | None = None):
+    try:
+        return calculadora.calcular([Item(i.codigo, i.cantidad) for i in items], cupon)
+    except PedidoInvalido as error:
+        raise HTTPException(status_code=400, detail=str(error))
