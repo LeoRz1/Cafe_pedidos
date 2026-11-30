@@ -123,3 +123,25 @@ def test_el_descuento_r3_se_calcula_sobre_el_subtotal_rebajado():  # R3 + R4
 
     assert r.subtotal == 32_000
     assert r.descuento == 0
+
+    # --- HU-R6: máximo 10 unidades por producto ---
+def test_diez_unidades_de_un_producto_es_valido():  # R6, límite
+    r = calculadora.calcular([Item("TINTO", 10)])
+
+    assert r.subtotal == 30_000
+
+
+def test_once_unidades_de_un_producto_es_invalido():  # R6, límite
+    with pytest.raises(PedidoInvalido, match="Máximo 10 unidades de TINTO"):
+        calculadora.calcular([Item("TINTO", 11)])
+
+
+def test_las_cantidades_del_mismo_producto_en_varias_lineas_se_suman():  # R6
+    with pytest.raises(PedidoInvalido, match="Máximo 10 unidades de TINTO"):
+        calculadora.calcular([Item("TINTO", 6), Item("TINTO", 5)])
+
+
+def test_el_limite_es_por_producto_no_por_pedido():  # R6
+    r = calculadora.calcular([Item("TINTO", 10), Item("PANDEBONO", 10)])
+
+    assert r.subtotal == 65_000
