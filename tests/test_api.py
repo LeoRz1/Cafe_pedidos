@@ -25,6 +25,7 @@ def test_pedido_vacio_responde_400():
     assert respuesta.status_code == 400
     assert respuesta.json() == {"detail": "El pedido no tiene productos"}
 
+
 URL = "/api/pedidos/total"
 MARTES = date(2026, 11, 3)
 
